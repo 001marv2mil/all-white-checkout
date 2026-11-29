@@ -52,9 +52,39 @@ function Mark({ height }: { height: number }) {
   );
 }
 
+/** Shown while the page loads, so visitors never see a blank screen. */
+function LoadingFallback() {
+  return (
+    <div className="atl">
+      <main>
+        <header className="site-header">
+          <div className="brand">
+            <div className="brand-logo-atl" role="img" aria-label="Atlanta Pulse">
+              <Mark height={58} />
+              <span className="wordmark" aria-hidden="true">
+                ΛTLΛNTΛ <b>PULSE</b>
+              </span>
+            </div>
+          </div>
+          <div className="brand-underline" aria-hidden="true" />
+        </header>
+        <section className="hero">
+          <h1 className="hero-title">
+            <span className="line1">ALL WHITE</span>
+            <span className="line2">R&amp;B</span>
+            <span className="line3">
+              <em>ROOFTOP</em>
+            </span>
+          </h1>
+        </section>
+      </main>
+    </div>
+  );
+}
+
 export default function SkyloungeRooftopPage() {
   return (
-    <Suspense fallback={<div className="atl" />}>
+    <Suspense fallback={<LoadingFallback />}>
       <Checkout />
     </Suspense>
   );
@@ -64,7 +94,7 @@ function Checkout() {
   const canceled = useSearchParams().get("canceled") === "1";
 
   const [live, setLive] = useState<Partial<Record<TierId, number>> | null>(null);
-  const [tierId, setTierId] = useState<TierId>("vip");
+  const [tierId, setTierId] = useState<TierId>("earlybird");
   const [qty, setQty] = useState(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -161,9 +191,6 @@ function Checkout() {
   const seats = selected ? count * admitsOf(selected) : 1;
   const fee = selected ? computeFeeCents(subtotal, seats) : 0;
 
-  const earlyBird = openTiers.find((t) => t.id === "earlybird");
-  const earlyBirdLeft = earlyBird ? remainingFor(earlyBird) : 0;
-  const vip = openTiers.find((t) => t.id === "vip");
 
   const toggleMusic = () => {
     const next = !playing;
@@ -256,17 +283,6 @@ function Checkout() {
               <span>{fromLabel ? `Get Tickets · From ${fromLabel}` : "Sold Out"}</span>
               <Arrow size={18} />
             </button>
-            {earlyBird && (
-              <p className="hero-low">
-                🔥 Only {earlyBirdLeft} Early Bird {earlyBirdLeft === 1 ? "spot" : "spots"} left at {shortPrice(earlyBird.priceCents)}
-              </p>
-            )}
-            <ul className="trust">
-              <li>🔒 Secure checkout by Stripe</li>
-              <li>📲 QR ticket emailed to you</li>
-              <li>🤝 Free transfer to a friend</li>
-              <li>🪪 21+ with ID</li>
-            </ul>
           </div>
 
           <p className="badge">
@@ -304,53 +320,6 @@ function Checkout() {
 
         {canceled && <p className="notice">Checkout canceled. No charge was made.</p>}
 
-        <section className="party-clip">
-          <p className="eyebrow">FROM OUR LAST PARTY</p>
-          <video
-            className="party-video"
-            src="/skylounge-rooftop/party.mp4"
-            muted
-            autoPlay
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Clip from a previous All White R&B Rooftop party"
-          />
-        </section>
-
-        {vip && (
-          <section className="perks">
-            <p className="eyebrow">GO VIP · {shortPrice(vip.priceCents)}</p>
-            <h2 className="perks-title">Live it up all night</h2>
-            <ul className="perks-list">
-              <li>🍾 Drink all night</li>
-              <li>📸 Your own photo shoot</li>
-              <li>⚡ Skip the line</li>
-              <li>🥂 VIP lounge access</li>
-            </ul>
-            <button
-              className="btn-gold"
-              type="button"
-              onClick={() => {
-                setTierId("vip");
-                setSheetOpen(true);
-              }}
-            >
-              <span>Get VIP</span>
-              <Arrow size={18} />
-            </button>
-          </section>
-        )}
-
-        <section className="steps">
-          <p className="eyebrow">HOW IT WORKS</p>
-          <ol className="steps-list">
-            <li>Pick your ticket</li>
-            <li>Pay securely with card, Apple Pay or Google Pay</li>
-            <li>Get your QR code by email</li>
-            <li>Show it at the door with your ID</li>
-          </ol>
-        </section>
 
         {SPONSORS.length > 0 && (
           <section className="sponsors">
@@ -490,7 +459,7 @@ function Checkout() {
           <h3 className="sheet-title">Get your tickets</h3>
           <div className="sheet-body">
             <div className="tier-list">
-              {TIERS.map((tier) => {
+              {TIERS.filter((t) => !t.hidden).map((tier) => {
                 const soldOut = !openTiers.includes(tier);
                 const checked = selected?.id === tier.id;
                 return (
@@ -503,7 +472,7 @@ function Checkout() {
                         {tier.badge && !soldOut && <span className="tier-badge">{tier.badge}</span>}
                       </span>
                       <span className="tier-tag">{soldOut ? "Sold out" : tier.tag}</span>
-                      {!soldOut && remainingFor(tier) <= 5 && <span className="tier-low">🔥 Only {remainingFor(tier)} left</span>}
+                      {!soldOut && Number.isFinite(remainingFor(tier)) && <span className="tier-low">Only {remainingFor(tier)} left</span>}
                     </span>
                     <span className="tier-price">{shortPrice(tier.priceCents)}</span>
                   </label>

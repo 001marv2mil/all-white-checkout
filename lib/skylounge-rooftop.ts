@@ -27,6 +27,8 @@ export interface Tier {
   maxPerOrder?: number;
   /** Manual close switch. */
   soldOut?: boolean;
+  /** Hidden from the page but still honored by checkout (for buyers mid-purchase). */
+  hidden?: boolean;
   /** Total tickets in this tier. null = no limit. */
   capacity: number | null;
   /** Tickets already sold OUTSIDE this system (they are not in the database).
@@ -63,7 +65,7 @@ export const MAX_PER_TIER = 10;
 export const FEES = {
   label: "Service fee",
   percent: 0.1, // 10% of ticket subtotal
-  perTicketCents: 150, // + $1.50 per ticket
+  perTicketCents: 99, // + $0.99 per ticket
 };
 
 export function computeFeeCents(subtotalCents: number, ticketCount: number): number {
@@ -74,39 +76,38 @@ export function computeFeeCents(subtotalCents: number, ticketCount: number): num
 export const TIERS: Tier[] = [
   {
     id: "earlybird",
-    tag: "The lowest price of the night. Once they're gone, they're gone.",
+    tag: "Lowest price of the night. Once they're gone, they're gone.",
     name: "Early Bird GA",
-    priceCents: 3500,
-    blurb: "Limited release. Same great night, lowest price. Once they're gone, they're gone.",
-    capacity: 3,
+    priceCents: 2500,
+    blurb: "Limited release. Same great night, lowest price.",
+    capacity: 15,
     sold: 0,
   },
   {
     id: "ga",
     tag: "Your first drink is on us. Rooftop, R&B and all-white vibes.",
     name: "General Admission",
-    priceCents: 5000,
-    blurb: "The full All White R&B Night experience. Music, dancing, and the whole vibe.",
-    capacity: null,
+    priceCents: 4000,
+    blurb: "The full All White R&B Night experience.",
+    capacity: 50,
     sold: 0,
   },
   {
     id: "vip",
-    tag: "Drink all night. Your own photo shoot. Skip the line. Live it up in the VIP lounge.",
+    tag: "Drink all night, your own photo shoot, skip the line.",
     name: "VIP Lounge",
-    priceCents: 10000,
-    blurb: "Skip the line, sip in style. The premium way to do the night.",
-    badge: "Best Value",
-    capacity: null,
+    priceCents: 7500,
+    blurb: "Skip the line, sip in style.",
+    capacity: 25,
     sold: 0,
   },
   {
     id: "founder",
-    tag: "Only 3 of these. Your seat at the DJ table plus every VIP perk: drink all night, your own photo shoot, skip the line and the VIP lounge.",
+    tag: "Your seat at the DJ table plus every VIP perk.",
     name: "Founder's Seat",
     priceCents: 15000,
-    blurb: "The ultimate all-white experience. Reserved seating, premier service, and exclusive perks.",
-    capacity: 3,
+    blurb: "Reserved seating, premier service, and exclusive perks.",
+    capacity: 5,
     sold: 1, // one seat taken outside the site (confirmed by the owner)
   },
   {
@@ -120,6 +121,7 @@ export const TIERS: Tier[] = [
     admits: 4,
     issuesAs: "vip",
     maxPerOrder: 2,
+    hidden: true,
   },
 ];
 
