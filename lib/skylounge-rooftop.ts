@@ -39,7 +39,7 @@ export const EVENT = {
   name: "All White R&B Rooftop",
   kicker: "Good people · Good vibes · Good times",
   tagline: "Atlanta's premier R&B rooftop experience.",
-  headliner: "",
+  headliner: "DJ TEV",
   dateLabel: "Sunday, December 13, 2026",
   timeLabel: "5 PM to 9 PM",
   flyerImage: "",
