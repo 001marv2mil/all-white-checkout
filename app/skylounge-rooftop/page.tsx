@@ -315,6 +315,7 @@ function Checkout() {
               <li>📲 QR ticket emailed to you</li>
               <li>🤝 Free transfer to a friend</li>
               <li>🪪 21+ with ID</li>
+              <li className="trust-wide">💯 Full refund if the event is canceled</li>
             </ul>
           </div>
 
@@ -376,6 +377,16 @@ function Checkout() {
             </button>
           </section>
         )}
+
+        <section className="steps">
+          <p className="eyebrow">HOW IT WORKS</p>
+          <ol className="steps-list">
+            <li>Pick your ticket</li>
+            <li>Pay securely with card, Apple Pay or Google Pay</li>
+            <li>Get your QR code by email</li>
+            <li>Show it at the door with your ID</li>
+          </ol>
+        </section>
 
         <section className="details">
           <div className="info-card">

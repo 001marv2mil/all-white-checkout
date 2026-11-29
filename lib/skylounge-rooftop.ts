@@ -52,7 +52,7 @@ export const EVENT = {
   dressCode: "All White",
   minAge: 21 as number | null,
   refundPolicy:
-    "All ticket sales are final and non-refundable, but tickets can be transferred to a friend at no charge.",
+    "If the event is canceled, you get a full refund. Otherwise all ticket sales are final and non-refundable, but tickets can be transferred to a friend at no charge.",
   parkingNote: "",
   currency: "usd",
 };
@@ -153,7 +153,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What's the refund policy?",
-    a: "All ticket sales are final and non-refundable, but tickets can be transferred to a friend at no charge if you can no longer attend.",
+    a: "If the event is canceled, you get a full refund. Otherwise all ticket sales are final and non-refundable, but tickets can be transferred to a friend at no charge if you can no longer attend.",
   },
   {
     q: "Where is it and is there parking?",
