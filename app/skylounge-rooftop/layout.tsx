@@ -4,7 +4,7 @@ import "./skylounge.css";
 export const metadata: Metadata = {
   title: "All White R&B Rooftop — Atlanta Pulse",
   description:
-    "All White R&B Rooftop by Atlanta Pulse. Sunday, December 13, 2026, 5–9 PM at SkyLounge at The Glenn Hotel. Tickets from $35.",
+    "All White R&B Rooftop by Atlanta Pulse. Sunday, December 13, 2026, 5–9 PM at SkyLounge at The Glenn Hotel. Tickets from $25.",
   openGraph: {
     title: "All White R&B Rooftop — Atlanta Pulse",
     description: "Atlanta's premier R&B experience.",
