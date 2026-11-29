@@ -96,13 +96,13 @@
 
 .atl .sticky-cta {
   position: fixed;
-  top: 0;
+  bottom: 0;
   left: 0;
   right: 0;
   z-index: 40;
   border: none;
   cursor: pointer;
-  padding: 16px 20px;
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
   font-family: var(--sans);
   font-weight: 800;
   font-size: 15px;
@@ -112,10 +112,21 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transform: translateY(-105%);
+  transform: translateY(105%);
   transition: transform 0.35s cubic-bezier(.22,1,.36,1);
-  box-shadow: 0 6px 24px -6px rgba(0,0,0,0.5);
+  box-shadow: 0 -6px 24px -6px rgba(0,0,0,0.5);
 }
+
+.atl .hero-cta { margin: 22px 0 0; }
+.atl .hero-when { margin: 0 0 14px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.atl .hero-when .sep { color: var(--orange); margin: 0 4px; }
+.atl .hero-cta .btn-gold { width: 100%; max-width: 360px; }
+.atl .hero-low { margin: 10px 0 0; font-size: 13px; font-weight: 800; color: #ff7a7a; }
+
+.atl .perks { text-align: center; padding: 22px 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card-bg); }
+.atl .perks-title { margin: 8px 0 14px; font-family: var(--serif); font-weight: 800; font-size: 26px; color: var(--ink); }
+.atl .perks-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.atl .perks .btn-gold { width: 100%; max-width: 360px; }
 
 .atl .sticky-cta.show { transform: translateY(0); }
 
@@ -497,7 +508,7 @@
 
 .atl .site-footer {
   text-align: center;
-  padding: 30px 0 60px;
+  padding: 30px 0 100px;
 }
 
 .atl .back-link {

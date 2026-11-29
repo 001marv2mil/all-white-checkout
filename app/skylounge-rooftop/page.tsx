@@ -78,7 +78,7 @@ function Checkout() {
   const [error, setError] = useState<string | null>(null);
 
   const player = useRef<Player | null>(null);
-  const detailsRef = useRef<HTMLElement | null>(null);
+  const topCtaRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLInputElement | null>(null);
   const emailRef = useRef<HTMLInputElement | null>(null);
 
@@ -121,7 +121,7 @@ function Checkout() {
 
   useEffect(() => {
     const onScroll = () => {
-      const el = detailsRef.current;
+      const el = topCtaRef.current;
       if (el) setSticky(el.getBoundingClientRect().bottom < 0);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -152,6 +152,10 @@ function Checkout() {
   const subtotal = selected ? selected.priceCents * count : 0;
   const seats = selected ? count * admitsOf(selected) : 1;
   const fee = selected ? computeFeeCents(subtotal, seats) : 0;
+
+  const earlyBird = openTiers.find((t) => t.id === "earlybird");
+  const earlyBirdLeft = earlyBird ? remainingFor(earlyBird) : 0;
+  const vip = openTiers.find((t) => t.id === "vip");
 
   const toggleMusic = () => {
     const next = !playing;
@@ -235,6 +239,21 @@ function Checkout() {
             </span>
           </h1>
 
+          <div className="hero-cta" ref={topCtaRef}>
+            <p className="hero-when">
+              Sunday, Dec 13 <span className="sep">•</span> 5–9 PM <span className="sep">•</span> Downtown Atlanta
+            </p>
+            <button className="btn-gold" type="button" onClick={() => setSheetOpen(true)} disabled={!fromLabel}>
+              <span>{fromLabel ? `Get Tickets · From ${fromLabel}` : "Sold Out"}</span>
+              <Arrow size={18} />
+            </button>
+            {earlyBird && (
+              <p className="hero-low">
+                🔥 Only {earlyBirdLeft} Early Bird {earlyBirdLeft === 1 ? "spot" : "spots"} left at {shortPrice(earlyBird.priceCents)}
+              </p>
+            )}
+          </div>
+
           <p className="badge">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.2 21 12 17.56 5.8 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
@@ -270,7 +289,31 @@ function Checkout() {
 
         {canceled && <p className="notice">Checkout canceled. No charge was made.</p>}
 
-        <section className="details" ref={detailsRef}>
+        {vip && (
+          <section className="perks">
+            <p className="eyebrow">GO VIP · {shortPrice(vip.priceCents)}</p>
+            <h2 className="perks-title">Live it up all night</h2>
+            <ul className="perks-list">
+              <li>🍾 Drink all night</li>
+              <li>📸 Your own photo shoot</li>
+              <li>⚡ Skip the line</li>
+              <li>🥂 VIP lounge access</li>
+            </ul>
+            <button
+              className="btn-gold"
+              type="button"
+              onClick={() => {
+                setTierId("vip");
+                setSheetOpen(true);
+              }}
+            >
+              <span>Get VIP</span>
+              <Arrow size={18} />
+            </button>
+          </section>
+        )}
+
+        <section className="details">
           <div className="info-card">
             <p className="info-label">DATE</p>
             <p className="info-value">{EVENT.dateLabel}</p>
