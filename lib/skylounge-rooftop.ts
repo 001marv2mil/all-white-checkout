@@ -101,6 +101,15 @@ export const TIERS: Tier[] = [
     sold: 0,
   },
   {
+    id: "founder",
+    tag: "Only 3 of these. Your seat at the DJ table plus every VIP perk: drink all night, your own photo shoot, skip the line and the VIP lounge.",
+    name: "Founder's Seat",
+    priceCents: 15000,
+    blurb: "The ultimate all-white experience. Reserved seating, premier service, and exclusive perks.",
+    capacity: 3,
+    sold: 1, // one seat taken outside the site (confirmed by the owner)
+  },
+  {
     id: "vip4",
     tag: "4 VIP tickets for your crew: all the VIP perks, and you save $40.",
     name: "VIP 4-Pack",
@@ -111,15 +120,6 @@ export const TIERS: Tier[] = [
     admits: 4,
     issuesAs: "vip",
     maxPerOrder: 2,
-  },
-  {
-    id: "founder",
-    tag: "Only 3 of these. Your seat at the DJ table plus every VIP perk: drink all night, your own photo shoot, skip the line and the VIP lounge.",
-    name: "Founder's Seat",
-    priceCents: 15000,
-    blurb: "The ultimate all-white experience. Reserved seating, premier service, and exclusive perks.",
-    capacity: 3,
-    sold: 1, // one seat taken outside the site (confirmed by the owner)
   },
 ];
 
