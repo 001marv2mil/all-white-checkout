@@ -266,7 +266,6 @@ function Checkout() {
               <li>📲 QR ticket emailed to you</li>
               <li>🤝 Free transfer to a friend</li>
               <li>🪪 21+ with ID</li>
-              <li className="trust-wide">💯 Full refund if the event is canceled</li>
             </ul>
           </div>
 

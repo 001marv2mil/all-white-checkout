@@ -152,8 +152,8 @@ export const FAQ: { q: string; a: string }[] = [
     a: "This event is 21 and up. Valid government-issued photo ID is required for entry.",
   },
   {
-    q: "What's the refund policy?",
-    a: "If the event is canceled, you get a full refund. Otherwise all ticket sales are final and non-refundable, but tickets can be transferred to a friend at no charge if you can no longer attend.",
+    q: "Can I get a refund or transfer my ticket?",
+    a: "Ticket sales are final, but if your plans change you can transfer your ticket to a friend at no charge. If the event doesn't happen, you'll receive a full refund.",
   },
   {
     q: "Where is it and is there parking?",
