@@ -171,13 +171,7 @@ export const VIP_SECTION = {
   contacts: [] as { label: string; phone: string }[],
 };
 /** Sponsors shown on the event page, in order. Names only until logos are supplied. */
-export const SPONSORS: string[] = [
-  "Velvet Pour",
-  "Golden Hour Spirits",
-  "Maison Royale",
-  "Midnight Elixir",
-  "Blanc de Luxe",
-];
+export const SPONSORS: string[] = ["Velvet Pour", "Golden Hour Spirits", "Maison Royale"];
 
 export function getTier(id: string): Tier | undefined {
   return TIERS.find((t) => t.id === id);
