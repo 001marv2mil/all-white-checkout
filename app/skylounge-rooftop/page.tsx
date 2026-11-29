@@ -77,8 +77,8 @@ function Checkout() {
   const canceled = useSearchParams().get("canceled") === "1";
 
   const [live, setLive] = useState<Partial<Record<TierId, number>> | null>(null);
-  const [sales, setSales] = useState<Sale[]>([]);
-  const [saleIndex, setSaleIndex] = useState(0);
+  const [sale, setSale] = useState<Sale | null>(null);
+  const salesRef = useRef<Sale[]>([]);
   const [tierId, setTierId] = useState<TierId>("vip");
   const [qty, setQty] = useState(1);
   const [name, setName] = useState("");
@@ -111,7 +111,7 @@ function Checkout() {
             if (typeof remaining === "number") next[tier.id] = remaining;
           }
           setLive(next);
-          setSales(Array.isArray(data.recent) ? data.recent : []);
+          salesRef.current = Array.isArray(data.recent) ? data.recent : [];
         })
         .catch(() => {
           /* the server re-checks stock at checkout */
@@ -124,9 +124,33 @@ function Checkout() {
     };
   }, []);
 
+  // Show each real order once per visitor, oldest first, remembered across visits.
   useEffect(() => {
-    const rotate = window.setInterval(() => setSaleIndex((i) => i + 1), 5000);
-    return () => window.clearInterval(rotate);
+    const KEY = "ap-seen-sales";
+    const shown = new Set<string>();
+    try {
+      for (const k of JSON.parse(localStorage.getItem(KEY) ?? "[]")) shown.add(k);
+    } catch {
+      /* storage blocked: repeats are only avoided during this visit */
+    }
+    const next = () => {
+      const found = [...salesRef.current].reverse().find((x) => !shown.has(`${x.at}|${x.tier}`));
+      if (found) {
+        shown.add(`${found.at}|${found.tier}`);
+        try {
+          localStorage.setItem(KEY, JSON.stringify([...shown].slice(-50)));
+        } catch {
+          /* ignore */
+        }
+      }
+      setSale(found ?? null);
+    };
+    const first = window.setTimeout(next, 2500);
+    const rotate = window.setInterval(next, 7000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(rotate);
+    };
   }, []);
 
   useEffect(() => {
@@ -281,9 +305,9 @@ function Checkout() {
                 🔥 Only {earlyBirdLeft} Early Bird {earlyBirdLeft === 1 ? "spot" : "spots"} left at {shortPrice(earlyBird.priceCents)}
               </p>
             )}
-            {sales.length > 0 && (
+            {sale && (
               <p className="recent-sale" aria-live="polite">
-                🎟️ {saleText(sales[saleIndex % sales.length])}
+                🎟️ {saleText(sale)}
               </p>
             )}
             <ul className="trust">
