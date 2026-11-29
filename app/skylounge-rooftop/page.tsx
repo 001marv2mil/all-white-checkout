@@ -355,6 +355,20 @@ function Checkout() {
 
         {canceled && <p className="notice">Checkout canceled. No charge was made.</p>}
 
+        <section className="party-clip">
+          <p className="eyebrow">FROM OUR LAST PARTY</p>
+          <video
+            className="party-video"
+            src="/skylounge-rooftop/party.mp4"
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Clip from a previous All White R&B Rooftop party"
+          />
+        </section>
+
         {vip && (
           <section className="perks">
             <p className="eyebrow">GO VIP · {shortPrice(vip.priceCents)}</p>

@@ -126,6 +126,8 @@
 .atl .steps-list { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; text-align: left; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .atl .steps-list li { counter-increment: step; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card-bg); }
 .atl .steps-list li::before { content: counter(step); flex: 0 0 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1c1305; font-size: 12px; font-weight: 800; }
+.atl .party-clip { text-align: center; padding: 30px 0 0; }
+.atl .party-video { display: block; width: 100%; max-height: 70vh; margin: 14px auto 0; border-radius: var(--radius-lg); background: #000; object-fit: cover; }
 .atl .sponsors { text-align: center; padding: 30px 0 0; }
 .atl .sponsor-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .atl .sponsor-list li { padding: 14px 10px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card-bg); }
