@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { PixelPageView, track } from "./MetaPixel";
 import {
   EVENT,
+  SPONSORS,
   TIERS,
   FEES,
   FAQ,
@@ -387,6 +388,17 @@ function Checkout() {
             <li>Show it at the door with your ID</li>
           </ol>
         </section>
+
+        {SPONSORS.length > 0 && (
+          <section className="sponsors">
+            <p className="eyebrow">PROUDLY SPONSORED BY</p>
+            <ul className="sponsor-list">
+              {SPONSORS.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="details">
           <div className="info-card">
