@@ -21,20 +21,6 @@ import {
 const VIDEO_ID = "muPO1c6pxXg";
 const VIDEO_START_SECONDS = 44;
 
-/** A real order from the availability feed. */
-interface Sale {
-  tier: string;
-  qty: number;
-  at: string;
-}
-
-function saleText(sale: Sale): string {
-  const name = TIERS.find((t) => t.id === sale.tier)?.name ?? "a ticket";
-  const minutes = Math.max(1, Math.round((Date.now() - new Date(sale.at).getTime()) / 60000));
-  const ago = minutes < 60 ? `${minutes} min ago` : minutes < 1440 ? `${Math.round(minutes / 60)} hr ago` : `${Math.round(minutes / 1440)}d ago`;
-  return `Someone got ${sale.qty > 1 ? `${sale.qty} × ` : ""}${name} · ${ago}`;
-}
-
 const money = (cents: number) => "$" + (cents / 100).toFixed(2);
 const shortPrice = (cents: number) => "$" + (cents / 100).toFixed(cents % 100 === 0 ? 0 : 2);
 
@@ -78,8 +64,6 @@ function Checkout() {
   const canceled = useSearchParams().get("canceled") === "1";
 
   const [live, setLive] = useState<Partial<Record<TierId, number>> | null>(null);
-  const [sale, setSale] = useState<Sale | null>(null);
-  const salesRef = useRef<Sale[]>([]);
   const [tierId, setTierId] = useState<TierId>("vip");
   const [qty, setQty] = useState(1);
   const [name, setName] = useState("");
@@ -112,7 +96,6 @@ function Checkout() {
             if (typeof remaining === "number") next[tier.id] = remaining;
           }
           setLive(next);
-          salesRef.current = Array.isArray(data.recent) ? data.recent : [];
         })
         .catch(() => {
           /* the server re-checks stock at checkout */
@@ -125,34 +108,6 @@ function Checkout() {
     };
   }, []);
 
-  // Show each real order once per visitor, oldest first, remembered across visits.
-  useEffect(() => {
-    const KEY = "ap-seen-sales";
-    const shown = new Set<string>();
-    try {
-      for (const k of JSON.parse(localStorage.getItem(KEY) ?? "[]")) shown.add(k);
-    } catch {
-      /* storage blocked: repeats are only avoided during this visit */
-    }
-    const next = () => {
-      const found = [...salesRef.current].reverse().find((x) => !shown.has(`${x.at}|${x.tier}`));
-      if (found) {
-        shown.add(`${found.at}|${found.tier}`);
-        try {
-          localStorage.setItem(KEY, JSON.stringify([...shown].slice(-50)));
-        } catch {
-          /* ignore */
-        }
-      }
-      setSale(found ?? null);
-    };
-    const first = window.setTimeout(next, 2500);
-    const rotate = window.setInterval(next, 7000);
-    return () => {
-      window.clearTimeout(first);
-      window.clearInterval(rotate);
-    };
-  }, []);
 
   useEffect(() => {
     const w = window as YouTubeWindow;
@@ -304,11 +259,6 @@ function Checkout() {
             {earlyBird && (
               <p className="hero-low">
                 🔥 Only {earlyBirdLeft} Early Bird {earlyBirdLeft === 1 ? "spot" : "spots"} left at {shortPrice(earlyBird.priceCents)}
-              </p>
-            )}
-            {sale && (
-              <p className="recent-sale" aria-live="polite">
-                🎟️ {saleText(sale)}
               </p>
             )}
             <ul className="trust">
