@@ -241,7 +241,8 @@ function Checkout() {
 
           <div className="hero-cta" ref={topCtaRef}>
             <p className="hero-when">
-              Sunday, Dec 13 <span className="sep">•</span> 5–9 PM <span className="sep">•</span> Downtown Atlanta
+              Sunday, Dec 13 <span className="sep">•</span> 5–9 PM
+              <span className="hero-venue">{EVENT.venue} · Downtown Atlanta</span>
             </p>
             <button className="btn-gold" type="button" onClick={() => setSheetOpen(true)} disabled={!fromLabel}>
               <span>{fromLabel ? `Get Tickets · From ${fromLabel}` : "Sold Out"}</span>
@@ -252,6 +253,12 @@ function Checkout() {
                 🔥 Only {earlyBirdLeft} Early Bird {earlyBirdLeft === 1 ? "spot" : "spots"} left at {shortPrice(earlyBird.priceCents)}
               </p>
             )}
+            <ul className="trust">
+              <li>🔒 Secure checkout by Stripe</li>
+              <li>📲 QR ticket emailed to you</li>
+              <li>🤝 Free transfer to a friend</li>
+              <li>🪪 21+ with ID</li>
+            </ul>
           </div>
 
           <p className="badge">
