@@ -20,6 +20,20 @@ import {
 const VIDEO_ID = "muPO1c6pxXg";
 const VIDEO_START_SECONDS = 44;
 
+/** A real order from the availability feed. */
+interface Sale {
+  tier: string;
+  qty: number;
+  at: string;
+}
+
+function saleText(sale: Sale): string {
+  const name = TIERS.find((t) => t.id === sale.tier)?.name ?? "a ticket";
+  const minutes = Math.max(1, Math.round((Date.now() - new Date(sale.at).getTime()) / 60000));
+  const ago = minutes < 60 ? `${minutes} min ago` : minutes < 1440 ? `${Math.round(minutes / 60)} hr ago` : `${Math.round(minutes / 1440)}d ago`;
+  return `Someone got ${sale.qty > 1 ? `${sale.qty} × ` : ""}${name} · ${ago}`;
+}
+
 const money = (cents: number) => "$" + (cents / 100).toFixed(2);
 const shortPrice = (cents: number) => "$" + (cents / 100).toFixed(cents % 100 === 0 ? 0 : 2);
 
@@ -63,6 +77,8 @@ function Checkout() {
   const canceled = useSearchParams().get("canceled") === "1";
 
   const [live, setLive] = useState<Partial<Record<TierId, number>> | null>(null);
+  const [sales, setSales] = useState<Sale[]>([]);
+  const [saleIndex, setSaleIndex] = useState(0);
   const [tierId, setTierId] = useState<TierId>("vip");
   const [qty, setQty] = useState(1);
   const [name, setName] = useState("");
@@ -84,21 +100,33 @@ function Checkout() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/skylounge-rooftop/availability", { signal: controller.signal, cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data?.tiers) return;
-        const next: Partial<Record<TierId, number>> = {};
-        for (const tier of TIERS) {
-          const remaining = data.tiers[tier.id]?.remaining;
-          if (typeof remaining === "number") next[tier.id] = remaining;
-        }
-        setLive(next);
-      })
-      .catch(() => {
-        /* the server re-checks stock at checkout */
-      });
-    return () => controller.abort();
+    const load = () =>
+      fetch("/skylounge-rooftop/availability", { signal: controller.signal, cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data?.tiers) return;
+          const next: Partial<Record<TierId, number>> = {};
+          for (const tier of TIERS) {
+            const remaining = data.tiers[tier.id]?.remaining;
+            if (typeof remaining === "number") next[tier.id] = remaining;
+          }
+          setLive(next);
+          setSales(Array.isArray(data.recent) ? data.recent : []);
+        })
+        .catch(() => {
+          /* the server re-checks stock at checkout */
+        });
+    void load();
+    const refresh = window.setInterval(load, 60000);
+    return () => {
+      window.clearInterval(refresh);
+      controller.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    const rotate = window.setInterval(() => setSaleIndex((i) => i + 1), 5000);
+    return () => window.clearInterval(rotate);
   }, []);
 
   useEffect(() => {
@@ -251,6 +279,11 @@ function Checkout() {
             {earlyBird && (
               <p className="hero-low">
                 🔥 Only {earlyBirdLeft} Early Bird {earlyBirdLeft === 1 ? "spot" : "spots"} left at {shortPrice(earlyBird.priceCents)}
+              </p>
+            )}
+            {sales.length > 0 && (
+              <p className="recent-sale" aria-live="polite">
+                🎟️ {saleText(sales[saleIndex % sales.length])}
               </p>
             )}
             <ul className="trust">

@@ -35,6 +35,33 @@ export async function getSoldCounts(): Promise<Record<TierId, number>> {
   return counts;
 }
 
+export interface RecentSale {
+  tier: string;
+  qty: number;
+  at: string;
+}
+
+/** Real orders from the last 7 days, newest first. No names, emails or order ids. */
+export async function getRecentSales(): Promise<RecentSale[]> {
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const { data, error } = await getSupabaseAdmin()
+    .from("awp_tickets")
+    .select("session_id, tier, created_at")
+    .gte("created_at", since)
+    .order("created_at", { ascending: false })
+    .limit(50);
+  if (error) throw new Error(`Could not read recent sales: ${error.message}`);
+
+  const orders = new Map<string, RecentSale>();
+  for (const row of (data ?? []) as { session_id: string; tier: string; created_at: string }[]) {
+    const key = `${row.session_id}:${row.tier}`;
+    const order = orders.get(key);
+    if (order) order.qty += 1;
+    else orders.set(key, { tier: row.tier, qty: 1, at: row.created_at });
+  }
+  return [...orders.values()].slice(0, 5);
+}
+
 export interface TierAvailability {
   capacity: number | null;
   sold: number;
