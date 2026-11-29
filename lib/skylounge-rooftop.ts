@@ -170,7 +170,10 @@ export const VIP_SECTION = {
   description:
     "8–12 people · $600 flat · includes a $200 hosted bar tab, a dedicated cocktail server, priority check-in, and a private photo set.",
   scarcity: "Only 3 sections available, booked directly by text, not through online checkout.",
-  contacts: [] as { label: string; phone: string }[],
+  contacts: [
+    { label: "Marty", phone: "+13037703587" },
+    { label: "Jeff", phone: "+18459713985" },
+  ] as { label: string; phone: string }[],
 };
 /** Sponsors shown on the event page, in order. Names only until logos are supplied. */
 export const SPONSORS: string[] = ["Velvet Pour", "Golden Hour Spirits", "Maison Royale"];
