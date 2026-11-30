@@ -80,7 +80,7 @@ export const TIERS: Tier[] = [
     name: "Early Bird GA",
     priceCents: 2500,
     blurb: "Limited release. Same great night, lowest price.",
-    capacity: 15,
+    capacity: 3,
     sold: 0,
   },
   {
